@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Message extends Model
+{
+    use HasFactory;
+    protected $fillable=['message','user_id','room_id'];
+
+    public function getMessageAttribute($value)
+    {
+        return ucwords($value);
+    }
+
+    public function setMessageAttribute($value)
+    {
+        $this->attributes['message']=strtolower($value);
+    }
+    public function getCreatedAtAttribute($value)
+    {
+        return Carbon::parse($value)->diffForHumans();
+    }
+    public function room(){
+        return $this->belongsTo(Room::class);
+    }
+    public function user(){
+        return $this->belongsTo(User::class);
+    }
+}
